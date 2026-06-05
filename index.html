@@ -3,202 +3,183 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
- 
-    
-
-
-    <title>Aryan Yadav | Data Science Portfolio</title>
-     <link rel="icon" type="image/svg+xml" 
+    <title>Aryan Yadav | AI / ML / LLM Engineer</title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" 
       href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-      <rect width="64" height="64" fill="%23FFFF99" rx="10" ry="10"/>
-      <text x="20" y="42" font-size="28" font-family="Arial, sans-serif" font-weight="bold" fill="%234B0082">A</text>
-      <text x="38" y="42" font-size="28" font-family="Arial, sans-serif" font-weight="bold" fill="%234B0082">Y</text>
+      <rect width="64" height="64" fill="%238B5CF6" rx="10" ry="10"/>
+      <text x="20" y="42" font-size="28" font-family="Arial, sans-serif" font-weight="bold" fill="%23ffffff">A</text>
+      <text x="38" y="42" font-size="28" font-family="Arial, sans-serif" font-weight="bold" fill="%23ffffff">Y</text>
       </svg>'>
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Scripts -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/scrollreveal"></script>
     <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    
+    <!-- Tailwind Config for Dark Mode -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        },
+                        dark: {
+                            bg: '#0f172a',
+                            surface: '#1e293b',
+                            card: '#334155'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
         :root {
-            --primary-purple: #581c87; /* Deeper Purple */
-            --accent-yellow: #facc15;   /* Bright Yellow */
-            --light-bg: #fefce8;     /* Light Creamy Yellow */
-            --dark-text: #1f2937;       /* Dark Gray */
-            --white-bg: #ffffff;
-            --footer-purple: #c084fc; /* Light Purple for footer text */
+            --primary: #7c3aed;
+            --accent: #14b8a6;
         }
-        body { font-family: 'Lato', sans-serif; background-color: var(--light-bg); color: var(--dark-text); }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
-        .text-primary { color: var(--primary-purple); }
-        .bg-primary { background-color: var(--primary-purple); }
-        .border-primary { border-color: var(--primary-purple); }
-        .hover\:text-primary:hover { color: var(--primary-purple); }
-        .nav-link.active { color: var(--primary-purple); font-weight: 600; }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; }
+        
         .gradient-text {
-            background: linear-gradient(45deg, var(--primary-purple), #a855f7);
+            background: linear-gradient(135deg, var(--primary), #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        .interactive-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .interactive-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 10px 25px rgba(88, 28, 135, 0.1); }
-        .glowing-logo {
-            transition: text-shadow 0.3s ease-in-out;
-            text-shadow: 0 0 8px rgba(88, 28, 135, 0.5);
+        .dark .gradient-text {
+            background: linear-gradient(135deg, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .glowing-logo:hover { text-shadow: 0 0 20px rgba(250, 204, 21, 0.8); }
         
-        @keyframes gentle-float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-12px); }
-            100% { transform: translateY(0px); }
+        .interactive-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .interactive-card:hover { transform: translateY(-10px); }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
         }
-        .floating-animation {
-            animation: gentle-float 6s ease-in-out infinite;
+        .dark .glass {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
-        .experience-content {
-            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
-            opacity: 0;
-            transform: translateY(10px);
-            position: absolute;
-            width: 100%;
+        
+        @keyframes blob {
+            0% { transform: translate(0px, 0px) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+            100% { transform: translate(0px, 0px) scale(1); }
         }
-        .experience-content.active {
-            opacity: 1;
-            transform: translateY(0);
-            position: relative;
-        }
+        .animate-blob { animation: blob 7s infinite; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        .dark ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .dark ::-webkit-scrollbar-thumb:hover { background: #64748b; }
     </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-dark-bg dark:text-slate-100 transition-colors duration-300">
 
-    <header id="header" class="bg-light-bg/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <!-- Navbar -->
+    <header id="header" class="glass fixed top-0 w-full z-50 transition-all duration-300 border-b border-transparent">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="#home" class="text-2xl font-bold glowing-logo text-primary">AryanYadav.</a>
-            <nav id="main-nav" class="hidden md:flex space-x-8">
-                <a href="#about" class="nav-link hover:text-primary transition duration-300">About</a>
-                <a href="#education" class="nav-link hover:text-primary transition duration-300">Education</a>
-                <a href="#experience" class="nav-link hover:text-primary transition duration-300">Experience</a>
-                <a href="#skills" class="nav-link hover:text-primary transition duration-300">Skills</a>
-                <a href="#interpersonal" class="nav-link hover:text-primary transition duration-300">Interpersonal</a>
-                <a href="#projects" class="nav-link hover:text-primary transition duration-300">Projects</a>
-                <a href="#contact" class="nav-link hover:text-primary transition duration-300">Contact</a>
+            <a href="#home" class="text-2xl font-bold font-heading tracking-tight gradient-text">AryanYadav.</a>
+            
+            <nav id="main-nav" class="hidden md:flex space-x-8 items-center">
+                <a href="#experience" class="font-medium hover:text-primary-600 dark:hover:text-primary-400 transition">Experience</a>
+                <a href="#projects" class="font-medium hover:text-primary-600 dark:hover:text-primary-400 transition">Projects</a>
+                <a href="#skills" class="font-medium hover:text-primary-600 dark:hover:text-primary-400 transition">Skills</a>
+                <a href="#certifications" class="font-medium hover:text-primary-600 dark:hover:text-primary-400 transition">Certifications</a>
+                
+                <!-- Dark Mode Toggle -->
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="Toggle Dark Mode">
+                    <!-- Sun Icon -->
+                    <svg id="theme-toggle-light-icon" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 4.22a1 1 0 011.415 0l.884.884a1 1 0 01-1.414 1.415l-.884-.884a1 1 0 010-1.415zM1 10a1 1 0 011-1h1a1 1 0 110 2H2a1 1 0 01-1-1zm15 0a1 1 0 011-1h1a1 1 0 110 2h-1a1 1 0 01-1-1zm-3.22 5.657a1 1 0 010 1.415l-.884.884a1 1 0 11-1.414-1.415l.884-.884a1 1 0 011.415 0zM4.22 15.657a1 1 0 011.415 0l-.884.884a1 1 0 11-1.414-1.415l.884-.884a1 1 0 010 1.415zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM10 5a5 5 0 100 10 5 5 0 000-10z"></path>
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5 text-slate-700" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
+                    </svg>
+                </button>
             </nav>
-            <button id="mobile-menu-button" class="md:hidden focus:outline-none">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
-            </button>
+            
+            <div class="md:hidden flex items-center gap-4">
+                <button id="theme-toggle-mobile" class="p-2 rounded-full hover:bg-slate-200 dark:hover:bg-slate-700 transition" aria-label="Toggle Dark Mode Mobile">
+                    <svg id="theme-toggle-light-icon-mobile" class="hidden w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4.22 4.22a1 1 0 011.415 0l.884.884a1 1 0 01-1.414 1.415l-.884-.884a1 1 0 010-1.415zM1 10a1 1 0 011-1h1a1 1 0 110 2H2a1 1 0 01-1-1zm15 0a1 1 0 011-1h1a1 1 0 110 2h-1a1 1 0 01-1-1zm-3.22 5.657a1 1 0 010 1.415l-.884.884a1 1 0 11-1.414-1.415l.884-.884a1 1 0 011.415 0zM4.22 15.657a1 1 0 011.415 0l-.884.884a1 1 0 11-1.414-1.415l.884-.884a1 1 0 010 1.415zM10 16a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM10 5a5 5 0 100 10 5 5 0 000-10z"></path></svg>
+                    <svg id="theme-toggle-dark-icon-mobile" class="hidden w-5 h-5 text-slate-700" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+                </button>
+                <button id="mobile-menu-button" class="focus:outline-none" aria-label="Open Menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
         </div>
-        <div id="mobile-menu" class="hidden md:hidden">
-            <a href="#about" class="block py-2 px-6 text-sm hover:bg-yellow-100">About</a>
-            <a href="#education" class="block py-2 px-6 text-sm hover:bg-yellow-100">Education</a>
-            <a href="#experience" class="block py-2 px-6 text-sm hover:bg-yellow-100">Experience</a>
-            <a href="#skills" class="block py-2 px-6 text-sm hover:bg-yellow-100">Skills</a>
-            <a href="#interpersonal" class="block py-2 px-6 text-sm hover:bg-yellow-100">Interpersonal</a>
-            <a href="#projects" class="block py-2 px-6 text-sm hover:bg-yellow-100">Projects</a>
-            <a href="#contact" class="block py-2 px-6 text-sm hover:bg-yellow-100">Contact</a>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-dark-surface border-t border-slate-200 dark:border-slate-700 shadow-xl">
+            <a href="#experience" class="block py-3 px-6 hover:bg-slate-50 dark:hover:bg-slate-800">Experience</a>
+            <a href="#projects" class="block py-3 px-6 hover:bg-slate-50 dark:hover:bg-slate-800">Projects</a>
+            <a href="#skills" class="block py-3 px-6 hover:bg-slate-50 dark:hover:bg-slate-800">Skills</a>
+            <a href="#certifications" class="block py-3 px-6 hover:bg-slate-50 dark:hover:bg-slate-800">Certifications</a>
         </div>
     </header>
 
     <main>
-        <!-- Home Section -->
-        <section id="home" class="min-h-screen flex items-center pt-20 overflow-hidden relative">
-            <div class="absolute top-0 left-0 w-full h-full z-0 opacity-50">
-                <svg viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                    <path d="M0 800H1440V0L0 400V800Z" fill="url(#paint0_linear_101_2)"/>
-                    <defs>
-                        <linearGradient id="paint0_linear_101_2" x1="1440" y1="0" x2="0" y2="800" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#FDE68A"/>
-                            <stop offset="1" stop-color="#FEFCE8" stop-opacity="0"/>
-                        </linearGradient>
-                    </defs>
-                </svg>
-            </div>
-             <div class="absolute bottom-0 right-0 w-1/2 h-1/2 z-0 opacity-20">
-                <svg viewBox="0 0 700 700" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="350" cy="350" r="350" fill="url(#paint1_radial_101_3)"/>
-                    <defs>
-                        <radialGradient id="paint1_radial_101_3" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(350 350) rotate(90) scale(350)">
-                            <stop stop-color="#D8B4FE"/>
-                            <stop offset="1" stop-color="#581C87" stop-opacity="0"/>
-                        </radialGradient>
-                    </defs>
-                </svg>
-            </div>
+        <!-- Hero Section -->
+        <section id="home" class="min-h-screen flex items-center pt-20 relative overflow-hidden">
+            <!-- Background Blobs -->
+            <div class="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob dark:bg-primary-900 dark:opacity-40"></div>
+            <div class="absolute top-0 -right-4 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-2000 dark:bg-pink-900 dark:opacity-40"></div>
+            <div class="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-2xl opacity-70 animate-blob animation-delay-4000 dark:bg-indigo-900 dark:opacity-40"></div>
 
-            <div class="container mx-auto px-6 py-12 relative z-10">
+            <div class="container mx-auto px-6 relative z-10">
                 <div class="flex flex-col md:flex-row items-center justify-between gap-12">
                     <div class="md:w-1/2 text-center md:text-left">
-                        <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-4 text-primary">ARYAN YADAV</h1>
-                        <h2 class="text-xl md:text-2xl mb-6 h-10 md:h-12"><span id="typed-headline"></span></h2>
-                        <p class="text-lg mb-8 max-w-xl mx-auto md:mx-0">A proficient and adaptable Data Science enthusiast with expertise in Python, Java, and AI prompts. I excel at problem-solving and project management, leveraging strong communication and leadership skills to drive team success and deliver innovative solutions.</p>
-                        <div class="flex justify-center md:justify-start gap-4">
-                            <a href="#projects" class="bg-primary text-white font-bold py-3 px-8 rounded-full hover:bg-purple-900 transition duration-300 transform hover:scale-105 shadow-lg">View My Projects</a>
-                            <a href="Aryan Yadav Resume.pdf" download class="bg-accent-yellow text-gray-900 font-bold py-3 px-8 rounded-full hover:bg-yellow-400 transition duration-300 transform hover:scale-105 shadow-lg">Download Resume</a>
+                        <p class="text-primary-600 dark:text-primary-400 font-bold tracking-wider uppercase mb-2">Hello, I'm</p>
+                        <h1 class="text-5xl md:text-7xl font-extrabold font-heading leading-tight mb-4 text-slate-900 dark:text-white">ARYAN YADAV</h1>
+                        <h2 class="text-2xl md:text-3xl font-semibold mb-6 h-10 md:h-12 text-slate-700 dark:text-slate-300"><span id="typed-headline"></span></h2>
+                        <p class="text-lg text-slate-600 dark:text-slate-400 mb-8 max-w-xl mx-auto md:mx-0 leading-relaxed">
+                            AI & Machine Learning Engineer with hands-on experience building deep learning models, NLP pipelines, and data-driven automation systems. Passionate about designing scalable ML systems and leveraging agentic AI workflows.
+                        </p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                            <a href="#projects" class="bg-primary-600 text-white font-semibold py-3 px-8 rounded-full hover:bg-primary-700 transition transform hover:-translate-y-1 shadow-lg shadow-primary-500/30">View Projects</a>
+                            <a href="Aryan Yadav Resume.pdf" download class="bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-semibold py-3 px-8 rounded-full border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 transition transform hover:-translate-y-1 shadow-lg">Download Resume</a>
                         </div>
                     </div>
-                    <div class="md:w-1/2 flex justify-center floating-animation">
-                        <div class="relative">
-                            <img src="https://i.postimg.cc/vmXvh8HX/AP.jpg" alt="Aryan Yadav Profile Picture" class="w-72 h-72 md:w-96 md:h-96 rounded-full object-cover shadow-2xl border-4 border-white">
-                            <div class="absolute inset-0 rounded-full border-4 border-accent-yellow/50 transform rotate-45"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- About Me Section -->
-        <section id="about" class="py-20 bg-white">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-4">About Me</h2>
-                <div class="w-24 h-1 bg-primary mx-auto mb-12"></div>
-                 <div class="max-w-4xl mx-auto text-center">
-                    <p class="text-lg leading-relaxed mb-12">I am a passionate Data Science student with a strong foundation in programming and machine learning principles. My goal is to apply my skills in project management and collaborative leadership to develop innovative, data-driven applications that solve real-world problems.</p>
-                    <div class="grid md:grid-cols-3 gap-8 text-left">
-                        <div class="flex items-start gap-4">
-                            <div class="bg-yellow-100 p-3 rounded-full"><svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m12.728 0l-.707.707M12 21v-1m-6.657-3.343l.707-.707"></path></svg></div>
-                            <div><h4 class="font-bold text-lg">Data-Driven Insights</h4><p class="text-sm">Leveraging tools like TensorFlow and Pandas to transform complex datasets into actionable insights.</p></div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                             <div class="bg-purple-100 p-3 rounded-full"><svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m12 0a2 2 0 100-4m0 4a2 2 0 110-4"></path></svg></div>
-                            <div><h4 class="font-bold text-lg">Problem Solver</h4><p class="text-sm">Adept at tackling complex challenges and engineering effective, innovative solutions.</p></div>
-                        </div>
-                        <div class="flex items-start gap-4">
-                            <div class="bg-green-100 p-3 rounded-full"><svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg></div>
-                            <div><h4 class="font-bold text-lg">Collaborative Leader</h4><p class="text-sm">Excels in team environments, fostering communication and driving projects forward.</p></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Education Section -->
-        <section id="education" class="py-20 bg-light-bg">
-             <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-4">Education</h2>
-                <div class="w-24 h-1 bg-primary mx-auto mb-12"></div>
-                <div class="flex flex-col md:flex-row justify-center gap-8">
-                    <div class="bg-white p-6 rounded-lg shadow-md interactive-card w-full md:w-1/2">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <h4 class="font-bold text-lg">B.Tech - Computer Science Engineering (Data Science)</h4>
-                                <p class="text-primary">Noida Institute of Engineering & Technology (NIET), Greater Noida</p>
-                                <p class="text-sm text-gray-600 mt-2">2023 - 2026</p>
-                            </div>
-                            <span class="text-sm font-bold text-primary bg-purple-100 px-3 py-1 rounded-full">70.4%</span>
-                        </div>
-                    </div>
-                    <div class="bg-white p-6 rounded-lg shadow-md interactive-card w-full md:w-1/2">
-                        <div class="flex justify-between items-start">
-                            <div>
-                                <h4 class="font-bold text-lg">Diploma - Computer Science</h4>
-                                <p class="text-primary">PDM UNIVERSITY, Bahadurgarh</p>
-                                <p class="text-sm text-gray-600 mt-2">2020 - 2023</p>
-                            </div>
-                            <span class="text-sm font-bold text-primary bg-purple-100 px-3 py-1 rounded-full">73.34%</span>
+                    <div class="md:w-1/2 flex justify-center">
+                        <div class="relative w-72 h-72 md:w-96 md:h-96">
+                            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-primary-600 to-pink-500 animate-spin" style="animation-duration: 8s;"></div>
+                            <img src="https://i.postimg.cc/vmXvh8HX/AP.jpg" alt="Aryan Yadav" class="absolute inset-2 rounded-full object-cover border-4 border-white dark:border-dark-surface z-10 shadow-2xl">
                         </div>
                     </div>
                 </div>
@@ -206,309 +187,379 @@
         </section>
 
         <!-- Experience Section -->
-        <section id="experience" class="py-20 bg-white">
+        <section id="experience" class="py-24 bg-white dark:bg-dark-surface transition-colors duration-300 relative z-10">
             <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-4">Experience</h2>
-                <div class="w-24 h-1 bg-primary mx-auto mb-12"></div>
-                <div class="max-w-4xl mx-auto flex flex-col md:flex-row gap-8 min-h-[350px]">
-                    <div class="w-full md:w-1/3 flex flex-col border-b-2 md:border-b-0 md:border-r-2 border-gray-200 relative">
-                        <button class="experience-tab text-left p-4 text-lg font-semibold focus:outline-none w-full" data-target="ey">Ernst & Young LLP</button>
-                        <button class="experience-tab text-left p-4 text-lg font-semibold focus:outline-none w-full" data-target="capitalist">Capitalist Yard</button>
-                        <div id="experience-highlighter" class="absolute left-0 bg-accent-yellow h-full w-1 transition-all duration-300 ease-in-out"></div>
-                    </div>
-                    <div class="w-full md:w-2/3 relative">
-                        <div id="ey" class="experience-content">
-                            <div class="p-4">
-                                <h3 class="text-2xl font-bold">Intern @ <span class="text-primary">Ernst & Young</span></h3>
-                                <p class="text-sm text-gray-600 mb-4">17 June - 26 July 2024</p>
-                                <ul class="list-disc list-inside text-gray-700 space-y-2">
-                                    <li>Developed a traceability solution for discrete manufacturing.</li>
-                                    <li>Collaborated with the digital engineering team on a key traceability project.</li>
-                                    <li>Applied data principles to enhance manufacturing process visibility.</li>
-                                </ul>
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold font-heading mb-4 gradient-text">Professional Experience</h2>
+                    <div class="w-24 h-1.5 bg-primary-600 dark:bg-primary-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="max-w-4xl mx-auto relative border-l-2 border-primary-200 dark:border-primary-900 ml-3 md:mx-auto">
+                    
+                    <!-- Exp 1 -->
+                    <div class="mb-10 ml-8 relative interactive-card group">
+                        <span class="absolute -left-[41px] top-1 flex items-center justify-center w-5 h-5 bg-primary-600 rounded-full ring-4 ring-white dark:ring-dark-surface"></span>
+                        <div class="bg-slate-50 dark:bg-dark-card p-6 rounded-xl shadow-md border border-slate-100 dark:border-slate-700">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Cyber Security Intern</h3>
+                                    <p class="text-primary-600 dark:text-primary-400 font-semibold">Brandsek IT Solutions</p>
+                                </div>
+                                <span class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-2 md:mt-0 bg-slate-200 dark:bg-slate-800 px-3 py-1 rounded-full w-max">Apr 2026 – Present</span>
                             </div>
-                        </div>
-                        <div id="capitalist" class="experience-content hidden">
-                            <div class="p-4">
-                                <h3 class="text-2xl font-bold">Data Science Intern @ <span class="text-primary">Capitalist Yard</span></h3>
-                                <p class="text-sm text-gray-600 mb-4">June 2025 – August 2025</p>
-                                <p class="text-gray-700">Excited to join the team to work on upcoming data science projects, applying machine learning models and data analysis techniques to derive business insights.</p>
-                            </div>
+                            <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 space-y-2">
+                                <li>Automated takedown workflows for phishing domains and impersonating profiles, reducing manual effort by ~40%.</li>
+                                <li>Built web scrapers for surface, deep, and dark web data collection feeding into threat-intelligence pipelines.</li>
+                            </ul>
                         </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Technical Arsenal Section -->
-        <section id="skills" class="py-20 bg-light-bg">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-4">&lt; Data Analyst Toolkit /&gt;</h2>
-                <div class="w-24 h-1 bg-primary mx-auto mb-12"></div>
-                <div id="skills-container" class="bg-white p-8 rounded-lg shadow-xl max-w-5xl mx-auto">
-                     <div id="technical-skills-container">
-                        <!-- Technical Skills injected by JS -->
+                    <!-- Exp 2 -->
+                    <div class="mb-10 ml-8 relative interactive-card">
+                        <span class="absolute -left-[41px] top-1 flex items-center justify-center w-5 h-5 bg-slate-300 dark:bg-slate-600 rounded-full ring-4 ring-white dark:ring-dark-surface"></span>
+                        <div class="bg-slate-50 dark:bg-dark-card p-6 rounded-xl shadow-md border border-slate-100 dark:border-slate-700">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Data Science Intern</h3>
+                                    <p class="text-primary-600 dark:text-primary-400 font-semibold">Capitalist Yard India Pvt. Ltd., Bengaluru</p>
+                                </div>
+                                <span class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-2 md:mt-0 bg-slate-200 dark:bg-slate-800 px-3 py-1 rounded-full w-max">Jun 2025 – Aug 2025</span>
+                            </div>
+                            <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 space-y-2">
+                                <li>Applied machine learning models and data analysis techniques to solve real-world business problems.</li>
+                                <li>Analyzed complex datasets to derive actionable business insights.</li>
+                            </ul>
+                        </div>
                     </div>
-                </div>
-            </div>
-        </section>
 
-        <!-- Interpersonal Skills Section -->
-        <section id="interpersonal" class="py-20 bg-white">
-            <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-4">Interpersonal Skills</h2>
-                <div class="w-24 h-1 bg-primary mx-auto mb-12"></div>
-                <div class="max-w-4xl mx-auto bg-light-bg p-8 rounded-lg shadow-xl">
-                    <canvas id="interpersonalSkillsChart"></canvas>
+                    <!-- Exp 3 -->
+                    <div class="ml-8 relative interactive-card">
+                        <span class="absolute -left-[41px] top-1 flex items-center justify-center w-5 h-5 bg-slate-300 dark:bg-slate-600 rounded-full ring-4 ring-white dark:ring-dark-surface"></span>
+                        <div class="bg-slate-50 dark:bg-dark-card p-6 rounded-xl shadow-md border border-slate-100 dark:border-slate-700">
+                            <div class="flex flex-col md:flex-row md:items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Intern</h3>
+                                    <p class="text-primary-600 dark:text-primary-400 font-semibold">Ernst & Young LLP (EY)</p>
+                                </div>
+                                <span class="text-sm text-slate-500 dark:text-slate-400 font-medium mt-2 md:mt-0 bg-slate-200 dark:bg-slate-800 px-3 py-1 rounded-full w-max">Previous</span>
+                            </div>
+                            <ul class="list-disc list-inside text-slate-600 dark:text-slate-300 space-y-2">
+                                <li>Built a traceability solution for discrete manufacturing under CNS – TC – Digital Engineering (Tech Consulting).</li>
+                                <li>Applied data principles to enhance manufacturing process visibility and tracking.</li>
+                            </ul>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
 
         <!-- Projects Section -->
-        <section id="projects" class="py-20 bg-white">
+        <section id="projects" class="py-24 bg-slate-50 dark:bg-dark-bg transition-colors duration-300">
             <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-4">Projects</h2>
-                <div class="w-24 h-1 bg-primary mx-auto mb-12"></div>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mt-12">
-                    <div class="interactive-card bg-white rounded-lg shadow-lg overflow-hidden flex flex-col">
-                        <div class="p-8 flex-grow">
-                            <h3 class="text-2xl font-bold mb-2">SMS/Email Spam Classifier</h3>
-                            <p class="mb-4 text-sm">An SMS and email spam classifier using NLP and Machine Learning to distinguish between spam and non-spam messages.</p>
-                            <p class="text-xs font-bold text-primary">Technologies: Python, Machine Learning, NLP</p>
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold font-heading mb-4 gradient-text">Featured Projects</h2>
+                    <div class="w-24 h-1.5 bg-primary-600 dark:bg-primary-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <!-- Project 1 -->
+                    <div class="interactive-card bg-white dark:bg-dark-surface rounded-2xl shadow-xl overflow-hidden flex flex-col border border-slate-100 dark:border-slate-700 group">
+                        <div class="p-8 flex-grow relative overflow-hidden">
+                            <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-primary-100 dark:bg-primary-900 opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                            <h3 class="text-2xl font-bold mb-3 font-heading text-slate-900 dark:text-white relative z-10">ImageNet-Trained CNN / Vision Model</h3>
+                            <p class="mb-6 text-slate-600 dark:text-slate-300 relative z-10">Developed a deep learning image classification model using pre-trained CNN architectures (transfer learning & fine-tuning) on ImageNet. Implemented model evaluation pipelines for CV tasks.</p>
+                            <div class="flex flex-wrap gap-2 mb-4 relative z-10">
+                                <span class="bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-bold px-3 py-1 rounded-full">Deep Learning</span>
+                                <span class="bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-bold px-3 py-1 rounded-full">Computer Vision</span>
+                                <span class="bg-primary-100 dark:bg-primary-900/50 text-primary-700 dark:text-primary-300 text-xs font-bold px-3 py-1 rounded-full">CNN</span>
+                            </div>
                         </div>
-                         <div class="p-4 bg-gray-50 border-t">
-                            <a href="https://github.com/Aryanish/SMS-Email-Spam-Classifier" target="_blank" class="font-bold text-primary hover:underline">View on GitHub &rarr;</a>
+                        <div class="p-4 bg-slate-50 dark:bg-dark-card border-t border-slate-100 dark:border-slate-700">
+                            <a href="https://github.com/Aryanish/An-ImageNet-trained-CNN-or-Vision-Model" target="_blank" class="inline-flex items-center font-bold text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 transition">View Source Code <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>
                         </div>
                     </div>
-                    <div class="interactive-card bg-white rounded-lg shadow-lg overflow-hidden flex flex-col">
-                        <div class="p-8 flex-grow">
-                            <h3 class="text-2xl font-bold mb-2">Snake Game</h3>
-                            <p class="mb-4 text-sm">In Java, the Snake game involves controlling a growing snake on a board, eating apples, and avoiding self collision.</p>
-                             <p class="text-xs font-bold text-primary">Technologies: Java</p>
+
+                    <!-- Project 2 -->
+                    <div class="interactive-card bg-white dark:bg-dark-surface rounded-2xl shadow-xl overflow-hidden flex flex-col border border-slate-100 dark:border-slate-700 group">
+                        <div class="p-8 flex-grow relative overflow-hidden">
+                            <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-blue-100 dark:bg-blue-900 opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                            <h3 class="text-2xl font-bold mb-3 font-heading text-slate-900 dark:text-white relative z-10">SMS/Email Spam Classifier</h3>
+                            <p class="mb-6 text-slate-600 dark:text-slate-300 relative z-10">Built an NLP-based spam classifier with text preprocessing, tokenization, and TF-IDF vectorization. Applied Naive Bayes and SVM classification algorithms for high precision detection.</p>
+                            <div class="flex flex-wrap gap-2 mb-4 relative z-10">
+                                <span class="bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-bold px-3 py-1 rounded-full">NLP</span>
+                                <span class="bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-bold px-3 py-1 rounded-full">Machine Learning</span>
+                                <span class="bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-bold px-3 py-1 rounded-full">Python</span>
+                            </div>
                         </div>
-                        <div class="p-4 bg-gray-50 border-t">
-                            <a href="https://github.com/Aryanish/Snake-Game-Java" target="_blank" class="font-bold text-primary hover:underline">View on GitHub &rarr;</a>
+                        <div class="p-4 bg-slate-50 dark:bg-dark-card border-t border-slate-100 dark:border-slate-700">
+                            <a href="https://github.com/Aryanish/SMS-Email-Spam-Classifier" target="_blank" class="inline-flex items-center font-bold text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 transition">View Source Code <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="interactive-card bg-white dark:bg-dark-surface rounded-2xl shadow-xl overflow-hidden flex flex-col border border-slate-100 dark:border-slate-700 group">
+                        <div class="p-8 flex-grow relative overflow-hidden">
+                            <div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 rounded-full bg-green-100 dark:bg-green-900 opacity-50 group-hover:scale-150 transition-transform duration-500"></div>
+                            <h3 class="text-2xl font-bold mb-3 font-heading text-slate-900 dark:text-white relative z-10">AVR Real-Time Dashboard</h3>
+                            <p class="mb-6 text-slate-600 dark:text-slate-300 relative z-10">Built a real-time analytics dashboard featuring live data streaming, active monitoring, and a comprehensive data visualization pipeline.</p>
+                            <div class="flex flex-wrap gap-2 mb-4 relative z-10">
+                                <span class="bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 text-xs font-bold px-3 py-1 rounded-full">Analytics</span>
+                                <span class="bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 text-xs font-bold px-3 py-1 rounded-full">Streaming</span>
+                                <span class="bg-green-100 dark:bg-green-900/50 text-green-700 dark:text-green-300 text-xs font-bold px-3 py-1 rounded-full">Visualization</span>
+                            </div>
+                        </div>
+                        <div class="p-4 bg-slate-50 dark:bg-dark-card border-t border-slate-100 dark:border-slate-700">
+                            <a href="https://github.com/Aryanish/AVR-Real-Time-Dashboard" target="_blank" class="inline-flex items-center font-bold text-primary-600 dark:text-primary-400 hover:text-primary-800 dark:hover:text-primary-300 transition">View Source Code <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact" class="py-20 bg-white">
-             <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold text-center mb-4">Get In Touch</h2>
-                <div class="w-24 h-1 bg-primary mx-auto mb-12"></div>
-                <div class="max-w-xl mx-auto text-center">
-                    <div class="bg-light-bg p-8 rounded-lg shadow-xl mb-8">
-                        <form id="contact-form">
-                            <div class="mb-4"><input type="text" name="from_name" placeholder="Name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition" required></div>
-                            <div class="mb-4"><input type="email" name="from_email" placeholder="Email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition" required></div>
-                            <div class="mb-6"><textarea name="message" placeholder="Message" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary transition" required></textarea></div>
-                            <div class="text-center"><button type="submit" id="submit-btn" class="bg-primary text-white font-bold py-3 px-8 rounded-full hover:bg-purple-900 transition transform hover:scale-105 shadow-lg">Send Message</button></div>
-                        </form>
-                        <div id="form-feedback" class="text-center mt-4"></div>
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 bg-white dark:bg-dark-surface transition-colors duration-300">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-bold font-heading mb-4 gradient-text">Technical Skills</h2>
+                    <div class="w-24 h-1.5 bg-primary-600 dark:bg-primary-500 mx-auto rounded-full"></div>
+                </div>
+
+                <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="glass p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 interactive-card">
+                        <div class="w-14 h-14 bg-primary-100 dark:bg-primary-900/50 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 font-heading text-slate-900 dark:text-white">AI / ML & NLP</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">LLMs</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">RAG</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">AI Agents</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">Fine-Tuning</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">Deep Learning</span>
+                        </div>
                     </div>
+
+                    <div class="glass p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 interactive-card">
+                        <div class="w-14 h-14 bg-blue-100 dark:bg-blue-900/50 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 font-heading text-slate-900 dark:text-white">Frameworks & Tools</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">TensorFlow</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">PyTorch</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">Scikit-learn</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">Pandas & NumPy</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">Git/GitHub</span>
+                        </div>
+                    </div>
+
+                    <div class="glass p-8 rounded-2xl shadow-lg border border-slate-100 dark:border-slate-700 interactive-card">
+                        <div class="w-14 h-14 bg-emerald-100 dark:bg-emerald-900/50 rounded-xl flex items-center justify-center mb-6">
+                            <svg class="w-8 h-8 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4 font-heading text-slate-900 dark:text-white">Programming & Data</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">Python</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">SQL</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">Feature Engineering</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">EDA</span>
+                            <span class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-lg text-sm font-medium">Visualization</span>
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
+
+        <!-- Certifications & Education Section -->
+        <section id="certifications" class="py-24 bg-slate-50 dark:bg-dark-bg transition-colors duration-300">
+            <div class="container mx-auto px-6">
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 max-w-6xl mx-auto">
+                    
+                    <!-- Certifications -->
+                    <div>
+                        <h2 class="text-3xl font-bold font-heading mb-8 gradient-text inline-block">Licenses & Certifications</h2>
+                        <div class="space-y-6">
+                            
+                            <div class="bg-white dark:bg-dark-surface p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 interactive-card flex gap-4">
+                                <div class="mt-1">
+                                    <svg class="w-6 h-6 text-primary-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-slate-900 dark:text-white">Understanding Architecture Behind LLAMA</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Scaler Masterclass (Jul 2025)</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white dark:bg-dark-surface p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 interactive-card flex gap-4">
+                                <div class="mt-1">
+                                    <svg class="w-6 h-6 text-primary-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-slate-900 dark:text-white">Deep Learning for Developers</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Infosys (Aug 2025)</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-white dark:bg-dark-surface p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 interactive-card flex gap-4">
+                                <div class="mt-1">
+                                    <svg class="w-6 h-6 text-primary-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-slate-900 dark:text-white">Building ML Systems with TensorFlow</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Infosys (Sep 2024)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-white dark:bg-dark-surface p-6 rounded-xl shadow-sm border border-slate-100 dark:border-slate-700 interactive-card flex gap-4">
+                                <div class="mt-1">
+                                    <svg class="w-6 h-6 text-primary-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-lg text-slate-900 dark:text-white">Microsoft AI Skills Challenge</h4>
+                                    <p class="text-slate-600 dark:text-slate-400">Microsoft</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Education -->
+                    <div>
+                        <h2 class="text-3xl font-bold font-heading mb-8 gradient-text inline-block">Education</h2>
+                        <div class="space-y-6">
+                            
+                            <div class="bg-white dark:bg-dark-surface p-8 rounded-2xl shadow-md border border-slate-100 dark:border-slate-700 interactive-card">
+                                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">B.Tech - CSE (Data Science)</h3>
+                                    <span class="text-sm font-bold text-primary-700 dark:text-primary-300 bg-primary-100 dark:bg-primary-900/50 px-3 py-1 rounded-full mt-2 md:mt-0">CGPA: 7.06</span>
+                                </div>
+                                <p class="text-lg text-slate-700 dark:text-slate-300 mb-2">Noida Institute of Engineering & Technology (NIET)</p>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Greater Noida | 2023 - 2026</p>
+                            </div>
+
+                            <div class="bg-white dark:bg-dark-surface p-8 rounded-2xl shadow-md border border-slate-100 dark:border-slate-700 interactive-card">
+                                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
+                                    <h3 class="text-xl font-bold text-slate-900 dark:text-white">Diploma - Computer Science</h3>
+                                    <span class="text-sm font-bold text-primary-700 dark:text-primary-300 bg-primary-100 dark:bg-primary-900/50 px-3 py-1 rounded-full mt-2 md:mt-0">CGPA: 7.72</span>
+                                </div>
+                                <p class="text-lg text-slate-700 dark:text-slate-300 mb-2">PDM UNIVERSITY</p>
+                                <p class="text-sm text-slate-500 dark:text-slate-400">Bahadurgarh | 2020 - 2023</p>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
     </main>
     
-    <footer class="bg-dark-text text-white py-12">
+    <footer class="bg-slate-900 dark:bg-[#0a0f1d] text-slate-300 py-12 border-t border-slate-800 transition-colors duration-300">
         <div class="container mx-auto px-6 text-center">
-            <h3 class="text-3xl font-bold mb-4" style="color: var(--footer-purple);">Aryan Yadav</h3>
-            <p class="max-w-md mx-auto mb-6" style="color: var(--footer-purple);">A Data Science student passionate about building innovative solutions and collaborating on exciting projects.</p>
-            <div class="flex justify-center space-x-6 mb-6">
-                <a href="#about" class="hover:text-accent-yellow transition text-sm" style="color: var(--footer-purple);">About</a>
-                <a href="#experience" class="hover:text-accent-yellow transition text-sm" style="color: var(--footer-purple);">Experience</a>
-                <a href="#skills" class="hover:text-accent-yellow transition text-sm" style="color: var(--footer-purple);">Skills</a>
-                <a href="#interpersonal" class="hover:text-accent-yellow transition text-sm" style="color: var(--footer-purple);">Interpersonal</a>
-                <a href="#projects" class="hover:text-accent-yellow transition text-sm" style="color: var(--footer-purple);">Projects</a>
-                <a href="#contact" class="hover:text-accent-yellow transition text-sm" style="color: var(--footer-purple);">Contact</a>
-            </div>
+            <h3 class="text-3xl font-bold font-heading mb-4 text-white">Aryan Yadav</h3>
+            <p class="max-w-md mx-auto mb-8 text-slate-400">Building intelligent AI solutions and robust machine learning pipelines.</p>
+            
             <div class="flex justify-center space-x-6 mb-8">
-                <a href="https://www.linkedin.com/in/aryan-yadav-29a406235/" target="_blank" class="hover:text-accent-yellow transition" style="color: var(--footer-purple);"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
-                <a href="https://github.com/Aryanish" target="_blank" class="hover:text-accent-yellow transition" style="color: var(--footer-purple);"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.578.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z"/></svg></a>
+                <a href="https://linkedin.com/in/aryan-yadav-29a406235" target="_blank" class="text-slate-400 hover:text-primary-400 transition transform hover:scale-110">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <a href="https://github.com/Aryanish" target="_blank" class="text-slate-400 hover:text-primary-400 transition transform hover:scale-110">
+                    <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.165 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.942.359.308.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.578.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z"/></svg>
+                </a>
+                <a href="mailto:yaryan9812@gmail.com" class="text-slate-400 hover:text-primary-400 transition transform hover:scale-110">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                </a>
             </div>
-            <div class="border-t border-gray-700 pt-6 mt-6">
-                <p class="text-sm text-gray-400">&copy; <span id="year"></span> Aryan Yadav. All Rights Reserved.</p>
+            
+            <div class="border-t border-slate-800 pt-8 mt-4">
+                <p class="text-sm text-slate-500">&copy; <span id="year"></span> Aryan Yadav. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- Dark Mode Logic ---
+            const themeToggleBtn = document.getElementById('theme-toggle');
+            const themeToggleMobileBtn = document.getElementById('theme-toggle-mobile');
+            const darkIcon = document.getElementById('theme-toggle-dark-icon');
+            const lightIcon = document.getElementById('theme-toggle-light-icon');
+            const darkIconMobile = document.getElementById('theme-toggle-dark-icon-mobile');
+            const lightIconMobile = document.getElementById('theme-toggle-light-icon-mobile');
+
+            // Check current theme
+            if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                lightIcon.classList.remove('hidden');
+                lightIconMobile.classList.remove('hidden');
+            } else {
+                darkIcon.classList.remove('hidden');
+                darkIconMobile.classList.remove('hidden');
+            }
+
+            function toggleTheme() {
+                darkIcon.classList.toggle('hidden');
+                lightIcon.classList.toggle('hidden');
+                darkIconMobile.classList.toggle('hidden');
+                lightIconMobile.classList.toggle('hidden');
+
+                if (localStorage.getItem('color-theme')) {
+                    if (localStorage.getItem('color-theme') === 'light') {
+                        document.documentElement.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    }
+                } else {
+                    if (document.documentElement.classList.contains('dark')) {
+                        document.documentElement.classList.remove('dark');
+                        localStorage.setItem('color-theme', 'light');
+                    } else {
+                        document.documentElement.classList.add('dark');
+                        localStorage.setItem('color-theme', 'dark');
+                    }
+                }
+            }
+
+            themeToggleBtn.addEventListener('click', toggleTheme);
+            themeToggleMobileBtn.addEventListener('click', toggleTheme);
+
+
             // --- UI & Animations ---
-            const sr = ScrollReveal({ delay: 200, distance: '50px', origin: 'bottom', duration: 800 });
-            sr.reveal('#home > div > div > div', { interval: 200, duration: 1000, viewFactor: 0.5 });
-            sr.reveal('#about > div > div', { interval: 150 });
-            sr.reveal('#education > div > div', { interval: 150 });
+            const sr = ScrollReveal({ delay: 100, distance: '30px', origin: 'bottom', duration: 800 });
             sr.reveal('.interactive-card', { interval: 100 });
-            sr.reveal('.experience-content', { duration: 800, viewFactor: 0.5 });
+            sr.reveal('section h2', { origin: 'left' });
             
             new Typed('#typed-headline', {
-                strings: ['Data Science & Machine Learning Engineer', 'Python & Java Developer', 'Innovative Problem Solver'],
-                typeSpeed: 80, backSpeed: 40, backDelay: 1500, loop: true
+                strings: ['Machine Learning Engineer', 'AI Agent Architect', 'Data Scientist'],
+                typeSpeed: 60, backSpeed: 30, backDelay: 1500, loop: true
             });
             
             document.getElementById('year').textContent = new Date().getFullYear();
 
+            // Mobile Menu
             const mobileMenuButton = document.getElementById('mobile-menu-button');
             const mobileMenu = document.getElementById('mobile-menu');
             mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-            document.querySelectorAll('#mobile-menu a, #main-nav a').forEach(link => {
-                link.addEventListener('click', () => !mobileMenu.classList.contains('hidden') && mobileMenu.classList.add('hidden'));
+            document.querySelectorAll('#mobile-menu a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
             });
 
-            const sections = document.querySelectorAll('section');
-            const navLinks = document.querySelectorAll('#main-nav a.nav-link');
+            // Navbar Blur Effect
+            const header = document.getElementById('header');
             window.addEventListener('scroll', () => {
-                let current = 'home';
-                sections.forEach(section => {
-                    const sectionTop = section.offsetTop;
-                    if (pageYOffset >= sectionTop - 60) {
-                        current = section.getAttribute('id');
-                    }
-                });
-                 navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href').substring(1) === current) {
-                        link.classList.add('active');
-                    }
-                });
-            });
-
-            // Experience Tabs Logic
-            const experienceTabs = document.querySelectorAll('.experience-tab');
-            const experienceContents = document.querySelectorAll('.experience-content');
-            const highlighter = document.getElementById('experience-highlighter');
-            
-            function activateTab(tab) {
-                experienceTabs.forEach(t => t.classList.remove('text-primary'));
-                tab.classList.add('text-primary');
-
-                const targetId = tab.dataset.target;
-                experienceContents.forEach(content => {
-                    content.classList.toggle('active', content.id === targetId);
-                    content.classList.toggle('hidden', content.id !== targetId);
-                });
-
-                const tabHeight = tab.offsetHeight;
-                const tabOffset = tab.offsetTop;
-                highlighter.style.height = `${tabHeight}px`;
-                highlighter.style.transform = `translateY(${tabOffset}px)`;
-            }
-
-            experienceTabs.forEach(tab => {
-                tab.addEventListener('click', () => activateTab(tab));
-            });
-            // Activate the first tab by default
-            activateTab(experienceTabs[0]);
-
-            // Skills Section Logic
-            const skills = {
-                "Data Wrangling & Processing": {
-                    icon: `<svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>`,
-                    tools: ['Python', 'SQL', 'Pandas & NumPy']
-                },
-                "Machine Learning & Analysis": {
-                    icon: `<svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M12 6V4m0 16v-2M8 12a4 4 0 118 0 4 4 0 01-8 0z"></path></svg>`,
-                    tools: ['TensorFlow', 'Python']
-                },
-                "Visualization & Reporting": {
-                    icon: `<svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"></path></svg>`,
-                    tools: ['Matplotlib & Seaborn', 'Tableau']
+                if (window.scrollY > 50) {
+                    header.classList.add('shadow-md');
+                } else {
+                    header.classList.remove('shadow-md');
                 }
-            };
-            
-            const technicalSkillsContainer = document.getElementById('technical-skills-container');
-            let technicalSkillsHTML = '<div class="grid md:grid-cols-3 gap-8">';
-            for (const category in skills) {
-                const s = skills[category];
-                technicalSkillsHTML += `<div class="text-center">
-                    <div class="bg-yellow-100 inline-block p-4 rounded-full mb-4">${s.icon}</div>
-                    <h4 class="text-xl font-bold mb-4">${category}</h4>
-                    <div class="flex flex-wrap justify-center gap-2">`;
-                s.tools.forEach(tool => {
-                    technicalSkillsHTML += `<span class="bg-purple-100 text-primary font-semibold py-1 px-3 rounded-full text-sm">${tool}</span>`;
-                });
-                technicalSkillsHTML += `</div></div>`;
-            }
-            technicalSkillsHTML += `</div>`;
-            technicalSkillsContainer.innerHTML = technicalSkillsHTML;
-
-            // Interpersonal Skills Chart
-            const ctx = document.getElementById('interpersonalSkillsChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'radar',
-                data: {
-                    labels: ['Problem Solving', 'Communication', 'Teamwork', 'Leadership', 'Critical Thinking', 'Time Management'],
-                    datasets: [{
-                        label: 'Interpersonal Proficiency',
-                        data: [90, 85, 95, 80, 88, 92], // Example proficiency scores out of 100
-                        backgroundColor: 'rgba(88, 28, 135, 0.2)',
-                        borderColor: 'rgba(88, 28, 135, 1)',
-                        pointBackgroundColor: 'rgba(88, 28, 135, 1)',
-                        pointBorderColor: '#fff',
-                        pointHoverBackgroundColor: '#fff',
-                        pointHoverBorderColor: 'rgba(88, 28, 135, 1)'
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: true,
-                    scales: {
-                        r: {
-                            angleLines: { color: 'rgba(0,0,0,0.1)' },
-                            grid: { color: 'rgba(0,0,0,0.1)' },
-                            pointLabels: { font: { size: 14, family: "'Poppins', sans-serif" } },
-                            ticks: {
-                                backdropColor: 'rgba(254, 252, 232, 1)', // light-bg
-                                color: 'rgba(0,0,0,0.5)',
-                                stepSize: 20
-                            },
-                             min: 0,
-                             max: 100
-                        }
-                    },
-                    plugins: {
-                        legend: {
-                            display: false
-                        }
-                    }
-                }
-            });
-
-            // EmailJS Integration
-            (function() {
-                emailjs.init('9P_XSIu9Ln97rXyb_'); // Public Key
-            })();
-
-            const form = document.getElementById('contact-form');
-            const feedbackDiv = document.getElementById('form-feedback');
-            const submitBtn = document.getElementById('submit-btn');
-
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                const originalBtnText = submitBtn.innerHTML;
-                submitBtn.innerHTML = 'Sending...';
-                submitBtn.disabled = true;
-
-                emailjs.sendForm('service_gretcpk', 'template_qtyim38', this)
-                    .then(function() {
-                        feedbackDiv.textContent = "Thank you! Your message has been sent successfully.";
-                        feedbackDiv.className = "text-center mt-4 text-green-600";
-                        form.reset();
-                        submitBtn.innerHTML = originalBtnText;
-                        submitBtn.disabled = false;
-                    }, function(error) {
-                        console.log('FAILED...', error);
-                        feedbackDiv.textContent = 'Oops! Something went wrong. Please try again later.';
-                        feedbackDiv.className = "text-center mt-4 text-red-600";
-                        submitBtn.innerHTML = originalBtnText;
-                        submitBtn.disabled = false;
-                    });
             });
         });
     </script>
